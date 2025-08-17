@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>AI Hedge Fund - Run Analysis</h1>
+  <div class="card">
+    <form method="post" action="{{ url_for('run') }}">
+      <div class="row">
+        <div class="col">
+          <label>Tickers (comma-separated)</label>
+          <input type="text" name="tickers" placeholder="AAPL,MSFT,NVDA" required>
+        </div>
+        <div class="col">
+          <label>Model</label>
+          <select name="model_name">
+            {% for display, value, provider in models %}
+              <option value="{{ value }}">{{ display }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>Start Date (optional)</label>
+          <input type="date" name="start_date">
+        </div>
+        <div class="col">
+          <label>End Date (optional)</label>
+          <input type="date" name="end_date">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>Initial Cash</label>
+          <input type="number" name="initial_cash" value="100000" min="0" step="100">
+        </div>
+        <div class="col">
+          <label>Margin Requirement</label>
+          <input type="number" name="margin_requirement" value="0" min="0" step="0.01">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label><input type="checkbox" name="show_reasoning"> Show agent reasoning</label>
+        </div>
+      </div>
+
+      <h2>Analysts</h2>
+      <div class="chips">
+        {% for display, value in analyst_choices %}
+          <label class="chip"><input type="checkbox" name="analysts" value="{{ value }}" checked> {{ display }}</label>
+        {% endfor %}
+      </div>
+
+      <div style="margin-top:16px">
+        <button class="btn" type="submit">Run Hedge Fund</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

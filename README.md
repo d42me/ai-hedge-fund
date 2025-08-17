@@ -42,6 +42,7 @@ By using this software, you agree to use it solely for learning purposes.
 - [Usage](#usage)
   - [Running the Hedge Fund](#running-the-hedge-fund)
   - [Running the Backtester](#running-the-backtester)
+  - [Web UI (Optional)](#web-ui-optional)
 - [Project Structure](#project-structure)
 - [Contributing](#contributing)
 - [Feature Requests](#feature-requests)
@@ -128,6 +129,19 @@ You can optionally specify the start and end dates to backtest over a specific t
 poetry run python src/backtester.py --ticker AAPL,MSFT,NVDA --start-date 2024-01-01 --end-date 2024-03-01
 ```
 
+### Web UI (Optional)
+A minimal Flask web UI is included to run the hedge fund from your browser.
+
+Start the server:
+```bash
+poetry run python src/ui/server.py
+```
+Then open http://localhost:5000 in your browser. Enter tickers, choose analysts and a model, and run the analysis. Results will render as tables.
+
+Notes:
+- Requires the same environment variables as the CLI (API keys in .env)
+- The UI uses templates under src/ui/templates
+
 ## Project Structure 
 ```
 ai-hedge-fund/
@@ -145,6 +159,9 @@ ai-hedge-fund/
 │   │   ├── api.py                # API tools
 │   ├── backtester.py             # Backtesting tools
 │   ├── main.py # Main entry point
+│   ├── ui/
+│   │   ├── server.py             # Flask server for web UI
+│   │   └── templates/            # HTML templates
 ├── pyproject.toml
 ├── ...
 ```

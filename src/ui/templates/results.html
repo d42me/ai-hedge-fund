@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Results</h1>
+  <div class="card">
+    <div class="chips">
+      <span class="chip">Tickers: {{ tickers|join(', ') }}</span>
+      <span class="chip">Dates: {{ start_date }} → {{ end_date }}</span>
+      <span class="chip">Model: {{ model_provider }} / {{ model_name }}</span>
+    </div>
+
+    {% set decisions = result.decisions %}
+    {% if not decisions %}
+      <div class="alert error">No trading decisions available.</div>
+    {% else %}
+      {% for ticker, decision in decisions.items() %}
+        <h2>{{ ticker }}</h2>
+        <table class="table">
+          <thead>
+            <tr><th colspan="2">Trading Decision</th></tr>
+          </thead>
+          <tbody>
+            {% set action = (decision.action or '').upper() %}
+            {% set tag_class = 'hold' %}
+            {% if action in ['BUY','COVER'] %}{% set tag_class = 'buy' %}{% endif %}
+            {% if action in ['SELL','SHORT'] %}{% set tag_class = 'short' %}{% endif %}
+            <tr>
+              <td style="width:180px">Action</td>
+              <td><span class="tag {{ tag_class }}">{{ action }}</span></td>
+            </tr>
+            <tr>
+              <td>Quantity</td>
+              <td>{{ decision.quantity }}</td>
+            </tr>
+            <tr>
+              <td>Confidence</td>
+              <td>{{ '%.1f'|format(decision.confidence) }}%</td>
+            </tr>
+            {% if decision.reasoning %}
+            <tr>
+              <td>Reasoning</td>
+              <td><pre style="white-space:pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace;">{{ decision.reasoning }}</pre></td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+
+        {# Agent analysis #}
+        {% set analyst_signals = result.analyst_signals %}
+        <table class="table" style="margin-top:12px">
+          <thead>
+            <tr>
+              <th colspan="4">Agent Analysis ({{ ticker }})</th>
+            </tr>
+            <tr>
+              <th>Agent</th>
+              <th>Signal</th>
+              <th>Confidence</th>
+              <th>Reasoning</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for agent, signals in analyst_signals.items() %}
+              {% if agent != 'risk_management_agent' and (ticker in signals) %}
+                {% set signal = signals[ticker] %}
+                {% set signal_type = (signal.signal or '').upper() %}
+                <tr>
+                  <td>{{ agent.replace('_agent','').replace('_',' ')|title }}</td>
+                  <td>{{ signal_type }}</td>
+                  <td>{{ signal.confidence }}%</td>
+                  <td><pre style="white-space:pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace;">{{ signal.reasoning }}</pre></td>
+                </tr>
+              {% endif %}
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endfor %}
+    {% endif %}
+
+    <div style="margin-top:16px">
+      <a class="btn secondary" href="{{ url_for('index') }}">Run Again</a>
+    </div>
+  </div>
+{% endblock %}

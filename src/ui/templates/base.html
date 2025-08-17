@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Hedge Fund</title>
+    <style>
+      :root { --bg:#0b0e12; --card:#141a22; --muted:#9aa5b1; --text:#e6edf3; --accent:#2bb673; --danger:#e5534b; --warn:#f0c36a; }
+      html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji, "Inter", system-ui, sans-serif; }
+      .container { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+      .card { background: var(--card); border: 1px solid #1e252e; border-radius: 12px; padding: 20px; }
+      .row { display:flex; gap:12px; flex-wrap:wrap; }
+      .col { flex:1 1 240px; }
+      label { display:block; margin-bottom:6px; color: var(--muted); font-size: 13px; }
+      input[type=text], input[type=number], input[type=date], select, textarea { width:100%; background:#0f141b; color:var(--text); border:1px solid #243140; border-radius:8px; padding:10px 12px; box-sizing:border-box; }
+      textarea { min-height: 100px; }
+      .btn { appearance:none; border:none; border-radius:8px; padding:10px 14px; color:#0c1117; background:var(--accent); font-weight:600; cursor:pointer; }
+      .btn.secondary { background:#2d3542; color:var(--text); }
+      .btn:disabled { opacity:0.6; cursor:not-allowed; }
+      h1 { font-size: 22px; margin:0 0 12px 0; }
+      h2 { font-size: 18px; margin:16px 0 8px; color: var(--muted); font-weight:600; }
+      .muted { color: var(--muted); font-size: 13px; }
+      .grid { display:grid; gap:8px; }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .chips { display:flex; gap:10px; flex-wrap: wrap; }
+      .chip { background:#0f141b; border:1px solid #243140; border-radius:999px; padding:6px 10px; font-size:12px; color:var(--muted); }
+      .table { width:100%; border-collapse: collapse; }
+      .table th, .table td { border:1px solid #243140; padding:8px 10px; text-align:left; vertical-align: top; }
+      .table th { background:#0f141b; color: var(--muted); font-weight:600; }
+      .tag { padding:2px 6px; border-radius:6px; font-size:12px; font-weight:600; }
+      .tag.buy, .tag.cover { background: #0f221a; color: #3ddc97; border:1px solid #204c39; }
+      .tag.sell, .tag.short { background: #2a1212; color: #ff7f7f; border:1px solid #5a2020; }
+      .tag.hold { background: #2b2a17; color: #f0c36a; border:1px solid #4d4622; }
+      .alert { padding:10px 12px; border-radius:8px; margin-bottom:12px; }
+      .alert.error { background:#2a1212; border:1px solid #5a2020; color:#ff9b9b; }
+      footer { margin-top: 24px; color: var(--muted); font-size: 12px; text-align:center; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="alert {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer>For educational use only. No investment advice.</footer>
+    </div>
+  </body>
+</html>
